@@ -10,14 +10,14 @@ import {trans} from "laravel-translator";
 import WidgetMini from "@/Components/WidgetMini.vue";
 import Stopwatch from "@/Components/Stopwatch.vue";
 
-const props = defineProps<{
+const { baseRoom } = defineProps<{
     baseRoom: Room;
     baseIsMyRoom: boolean;
     baseUserRole: MemberRole;
     roomUrl: string;
 }>();
 
-const room = ref(props.baseRoom);
+const room = ref(baseRoom);
 const onlineUsers = ref<User[]>([]);
 
 const membersTotal = computed(() => room.value.members.filter(x => x.type === 'default').length);

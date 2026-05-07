@@ -6,11 +6,11 @@ import {Link} from '@inertiajs/vue3';
 import {trans} from "laravel-translator";
 import { home } from "@/routes";
 
-withDefaults(defineProps<{
+const {
+    title = trans('app.name'),
+} = defineProps<{
     title?: string | null;
-}>(), {
-    title: trans('app.name'),
-});
+}>();
 
 const isDark = useDark();
 const logoColor = computed(() => isDark.value ? 'white' : 'black');

@@ -7,20 +7,21 @@ import Counter from "@/Components/Counter.vue";
 import Avatar from "primevue/avatar";
 import {computed} from "vue";
 
-withDefaults(defineProps<{
+const {
+    canEdit = false,
+    advancedMode = false,
+    type,
+    isOnline = false,
+    showTime = false,
+    showProfession = false,
+} = defineProps<{
     canEdit?: boolean;
     advancedMode?: boolean;
     type: "status" | "counter";
     isOnline?: boolean;
     showTime?: boolean;
     showProfession?: boolean;
-}>(), {
-    canEdit: false,
-    advancedMode: false,
-    isOnline: false,
-    showTime: false,
-    showProfession: false,
-});
+}>();
 
 const member = defineModel<Member>({required: true});
 const {minutes, seconds} = useTimeCounter(

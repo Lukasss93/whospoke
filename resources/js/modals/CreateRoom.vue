@@ -8,11 +8,11 @@ import InputError from "@/Components/InputError.vue";
 import {vMaska} from "maska";
 import Radio from "@/Components/Radio.vue";
 
-withDefaults(defineProps<{
+const {
+    show = false,
+} = defineProps<{
     show?: boolean;
-}>(), {
-    show: false,
-});
+}>();
 
 const title = defineModel<string>('title', {default: ''});
 const code = defineModel<string>('code', {default: ''});

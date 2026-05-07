@@ -1,14 +1,14 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{
+const {
+    size = 14,
+} = defineProps<{
     size?: number;
-}>(), {
-    size: 14,
-});
+}>();
 </script>
 
 <template>
     <div class="inline-block align-middle">
-        <svg xmlns="http://www.w3.org/2000/svg" :width="props.size" :height="props.size" viewBox="0 0 512 512">
+        <svg xmlns="http://www.w3.org/2000/svg" :width="size" :height="size" viewBox="0 0 512 512">
             <rect
                 width="512" height="512"
                 rx="15%"

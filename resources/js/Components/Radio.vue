@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{
+const { group, label, value } = defineProps<{
     group: string;
     label: string;
     value: string;
@@ -7,9 +7,7 @@ const props = defineProps<{
 
 const selected = defineModel<string>();
 
-function clickOnRadio() {
-    selected.value = props.value;
-}
+const clickOnRadio = () => selected.value = value;
 
 </script>
 

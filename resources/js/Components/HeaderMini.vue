@@ -5,11 +5,11 @@ import {Link} from '@inertiajs/vue3';
 import {trans} from "laravel-translator";
 import { home } from "@/routes";
 
-withDefaults(defineProps<{
+const {
+    title = trans('app.name'),
+} = defineProps<{
     title?: string | null;
-}>(), {
-    title: trans('app.name'),
-});
+}>();
 
 const locale = document.getElementsByTagName('html')[0].getAttribute('lang') || window.fallbackLocale;
 const currentTime = useDateFormat(useNow(), 'dddd, DD MMMM YYYY HH:mm:ss', {locales: locale});

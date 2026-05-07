@@ -3,18 +3,18 @@ import {ref} from "vue";
 import {useIntervalFn} from '@vueuse/core';
 import {calcTime} from "@/Support/Helpers";
 
-const props = withDefaults(defineProps<{
+const {
+    started = null,
+    ended = null,
+} = defineProps<{
     started?: Date | null;
     ended?: Date | null;
-}>(), {
-    started: null,
-    ended: null,
-});
+}>();
 
-const time = ref(calcTime(props.started, props.ended));
+const time = ref(calcTime(started, ended));
 
 useIntervalFn(() => {
-    time.value = calcTime(props.started, props.ended);
+    time.value = calcTime(started, ended);
 }, 1000);
 </script>
 

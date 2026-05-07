@@ -18,16 +18,21 @@ import { update as updateMemberType} from "@/routes/member/type";
 import updateMemberTime from "@/routes/member/time";
 import updateMemberCount from "@/routes/member/count";
 
-const props = withDefaults(defineProps<{
+const {
+    canEdit,
+    advancedMode,
+    type,
+    isOnline,
+    showTime,
+    showProfession = false,
+} = defineProps<{
     canEdit: boolean;
     advancedMode: boolean;
     type: "status" | "counter";
     isOnline: boolean;
     showTime: boolean;
     showProfession?: boolean;
-}>(),{
-    showProfession: false,
-});
+}>();
 
 const member = defineModel<Member>({required: true});
 const {minutes, seconds} = useTimeCounter(
@@ -217,7 +222,7 @@ function checkboxChange(e: InputEvent) {
 }
 
 function avatarClick() {
-    if (!props.canEdit) {
+    if (!canEdit) {
         return;
     }
 

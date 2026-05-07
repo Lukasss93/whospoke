@@ -1,13 +1,13 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{
+const {
+    disabled = false,
+} = defineProps<{
     disabled?: boolean;
-}>(), {
-    disabled: false,
-});
+}>();
 </script>
 
 <template>
-    <button :disabled="props.disabled" class="danger-button">
+    <button :disabled="disabled" class="danger-button">
         <slot />
     </button>
 </template>

@@ -7,31 +7,31 @@ import {computed} from "vue";
 import {trans} from "laravel-translator";
 import login from "@/routes/login";
 
-const props = withDefaults(defineProps<{
+const {
+    redirect = null,
+    reload = false,
+    size = "large",
+} = defineProps<{
     redirect?: string | null;
     reload?: boolean;
     size?: "small" | "medium" | "large";
-}>(), {
-    redirect: null,
-    reload: false,
-    size: "large",
-});
+}>();
 
 const http = useHttp();
 
-const sizeForButton = computed(() => props.size === "medium" ? undefined : props.size);
+const sizeForButton = computed(() => size === "medium" ? undefined : size);
 
 function loginWithSlack() {
-    location.href = login.slack.redirect.url({query: {redirect: props.redirect}});
+    location.href = login.slack.redirect.url({query: {redirect: redirect}});
 }
 
 async function localLogin() {
-    if (!props.reload) {
-        router.visit(login.local({query: {redirect: props.redirect}}));
+    if (!reload) {
+        router.visit(login.local({query: {redirect: redirect}}));
         return;
     }
 
-    await http.submit(login.local({query: {redirect: props.redirect}}));
+    await http.submit(login.local({query: {redirect: redirect}}));
     location.reload();
 }
 
@@ -42,7 +42,7 @@ async function localLogin() {
         <!-- TELEGRAM LOGIN -->
         <LoginWidget v-if="!$page.props.app.isLocal && $page.props.auth.modes.telegram"
                      :bot-username="$page.props.auth.botUsername"
-                     :redirect-url="login.telegram.url({query: {redirect: props.redirect}})"
+                     :redirect-url="login.telegram.url({query: {redirect: redirect}})"
                      corner-radius="5"
                      :size="size"
                      :user-photo="false"/>

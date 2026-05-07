@@ -38,20 +38,25 @@ const checkedSound = useSound(bellSound, {
 const page = usePage();
 const isLogged = computed(() => page.props.auth.user !== null);
 
-const props = defineProps<{
+const {
+    baseRoom,
+    baseIsMyRoom,
+    baseUserRole,
+    roomUrl,
+} = defineProps<{
     baseRoom: Room;
     baseIsMyRoom: boolean;
     baseUserRole: MemberRole;
     roomUrl: string;
 }>();
 
-const room = ref(props.baseRoom);
-const isMyRoom = ref(props.baseIsMyRoom);
-const userRole = ref(props.baseUserRole);
+const room = ref(baseRoom);
+const isMyRoom = ref(baseIsMyRoom);
+const userRole = ref(baseUserRole);
 
 const advancedMode = useStorage('advancedMode', true);
 const onlineUsers = ref<User[]>([]);
-const source = ref(props.roomUrl);
+const source = ref(roomUrl);
 const {text, copy, copied, isSupported} = useClipboard({source});
 const onlinePresence = ref(false);
 

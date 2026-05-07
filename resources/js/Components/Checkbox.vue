@@ -3,20 +3,21 @@ import {computed} from 'vue';
 
 const emit = defineEmits(['update:checked']);
 
-const props = withDefaults(defineProps<{
+const {
+    checked,
+    value = null,
+    disabled = false,
+    loadingWhenUnchecked = false,
+} = defineProps<{
     checked: boolean;
     value?: any;
     disabled?: boolean;
     loadingWhenUnchecked?: boolean;
-}>(), {
-    value: null,
-    disabled: false,
-    loadingWhenUnchecked: false,
-});
+}>();
 
 const proxyChecked = computed({
     get() {
-        return props.checked;
+        return checked;
     },
 
     set(val) {

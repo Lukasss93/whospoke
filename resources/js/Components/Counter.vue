@@ -3,11 +3,11 @@ import DangerButton from "@/Components/DangerButton.vue";
 import SuccessButton from "@/Components/SuccessButton.vue";
 import PrimaryButton from "@/Components/PrimaryButton.vue";
 
-withDefaults(defineProps<{
+const {
+    canEdit = false,
+} = defineProps<{
     canEdit?: boolean;
-}>(), {
-    canEdit: false,
-});
+}>();
 
 const counter = defineModel<number>({default: 0});
 

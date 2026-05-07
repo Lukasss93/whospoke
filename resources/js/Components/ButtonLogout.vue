@@ -4,24 +4,24 @@ import { useHttp } from '@inertiajs/vue3';
 import {trans} from "laravel-translator";
 import { logout } from "@/routes";
 
-const props = withDefaults(defineProps<{
+const {
+    redirect = null,
+    reload = false,
+} = defineProps<{
     redirect?: string | null;
     reload?: boolean;
-}>(), {
-    redirect: null,
-    reload: false,
-});
+}>();
 
 const http = useHttp({
-    redirect: props.redirect,
+    redirect: redirect,
 });
 
 async function doLogout() {
-    if (!props.reload) {
+    if (!reload) {
         router.visit(logout(), {
             method: 'post',
             data: {
-                redirect: props.redirect
+                redirect: redirect
             }
         });
         return;
