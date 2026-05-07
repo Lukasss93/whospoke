@@ -1,5 +1,7 @@
 import {defineConfig} from 'vite';
 import laravel from 'laravel-vite-plugin';
+import inertia from '@inertiajs/vite';
+import { wayfinder } from "@laravel/vite-plugin-wayfinder";
 import vue from '@vitejs/plugin-vue';
 import laravelTranslator from 'laravel-translator/vite';
 import path from "path";
@@ -7,8 +9,12 @@ import path from "path";
 export default defineConfig({
     plugins: [
         laravel({
-            input: 'resources/js/app.ts',
+            input: ['resources/css/app.css', 'resources/js/app.ts'],
             refresh: true,
+        }),
+        inertia(),
+        wayfinder({
+            actions: false,
         }),
         vue({
             template: {
@@ -22,6 +28,7 @@ export default defineConfig({
     ],
     resolve: {
         alias: {
+            '@': path.resolve(__dirname, './resources/js'),
             'vue': 'vue/dist/vue.esm-bundler',
             '@sound': path.resolve(__dirname, './resources/sound')
         },
@@ -32,5 +39,8 @@ export default defineConfig({
             host: 'localhost',
         },
         strictPort: true,
+    },
+    build: {
+        sourcemap: true,
     },
 });

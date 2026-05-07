@@ -6,7 +6,7 @@ import {Room} from "@/types";
 import Header from "@/Components/Header.vue";
 import Footer from "@/Components/Footer.vue";
 import BackgroundPattern from "@/Components/BackgroundPattern.vue";
-import CreateRoom from "@/Modals/CreateRoom.vue";
+import CreateRoom from "@/modals/CreateRoom.vue";
 import {trans} from "laravel-translator";
 import ButtonLogout from "@/Components/ButtonLogout.vue";
 import ButtonLogin from "@/Components/ButtonLogin.vue";
@@ -19,6 +19,7 @@ import InputGroup from "primevue/inputgroup";
 import InputGroupAddon from "primevue/inputgroupaddon";
 import InputText from "primevue/inputtext";
 import {useStorage} from '@vueuse/core';
+import roomRoute from '@/routes/room';
 
 const confirm = useConfirm();
 const page = usePage();
@@ -40,7 +41,7 @@ const roomForm = useForm<{
 
 const storeRoom = () => {
     roomForm.clearErrors();
-    roomForm.post(route('room.store'), {
+    roomForm.submit(roomRoute.store(), {
         onSuccess: () => isCreatingRoom.value = false,
     });
 };
@@ -60,7 +61,7 @@ const confirmRoomDelete = (event, roomCode) => {
         rejectLabel: trans('actions.cancel'),
         acceptLabel: trans('actions.delete'),
         accept: () => {
-            router.delete(route('room.delete', roomCode), {
+            router.visit(roomRoute.delete(roomCode), {
                 onSuccess: () => toast.success(trans('app.room.delete.success')),
             });
         },
@@ -68,7 +69,7 @@ const confirmRoomDelete = (event, roomCode) => {
 };
 
 function joinRoom() {
-    router.get(route('room.show', roomToJoin.value));
+    router.visit(roomRoute.show(roomToJoin.value));
 }
 
 </script>
@@ -145,7 +146,7 @@ function joinRoom() {
                                         #{{ i + 1 }}
                                     </td>
                                     <td class="text-left">
-                                        <Link :href="route('room.show', room.code)"
+                                        <Link :href="roomRoute.show(room.code)"
                                               class="text-blue-500 hover:underline">
                                             {{ room.code }}
                                         </Link>
@@ -163,7 +164,7 @@ function joinRoom() {
 
                         <div class="border-b-[1px] w-64 my-2 border-gray-500" v-if="isLogged"></div>
 
-                        <ButtonLogout v-if="isLogged" :redirect="route(route().current() ?? '', route().params)"/>
+                        <ButtonLogout v-if="isLogged"/>
                     </div>
                 </main>
 

@@ -2,21 +2,29 @@
 import Dialog from 'primevue/dialog';
 import Button from 'primevue/button';
 import {ref} from "vue";
-import {Member} from "@/types";
+import {Member, Profession, User} from "@/types";
 import {trans} from "laravel-translator";
 import AutoComplete from 'primevue/autocomplete';
-import axios from "axios";
+import {useHttp} from '@inertiajs/vue3';
 import Avatar from "primevue/avatar";
-
+import { search as searchUsers} from "@/routes/users";
+import { search as searchProfessions} from "@/routes/professions";
+import { edit } from "@/routes/member/user";
 
 const emit = defineEmits(['close', 'save']);
 
 const member = defineModel<Member | null>('member', {required: true});
 const show = defineModel<boolean>('show', {default: false});
-const userSuggestions = ref<any[]>([]);
+const userSuggestions = ref<User[]>([]);
 const professionSuggestions = ref<any[]>([]);
 const loading = ref(false);
 
+const httpSearchUsers = useHttp<{search: string}, User[]>({search: ''});
+const httpSearchProfessions = useHttp<{search: string}, Profession[]>();
+const httpEditMember = useHttp<{user_id: number|null, profession_id: number|null}>({
+    user_id: member.value?.user?.id ?? null,
+    profession_id: member.value?.profession?.id ?? null,
+});
 
 function hiding(value: boolean) {
     if (!value) {
@@ -26,12 +34,8 @@ function hiding(value: boolean) {
 
 async function userSearch(event) {
     try {
-        const response = await axios.get(route('users.search'), {
-            params: {
-                search: event.query,
-            }
-        });
-        userSuggestions.value = response.data;
+        httpSearchUsers.search = event.query;
+        userSuggestions.value = await httpSearchUsers.submit(searchUsers());
     } catch (e) {
         console.error(e);
         userSuggestions.value = [];
@@ -40,12 +44,8 @@ async function userSearch(event) {
 
 async function professionSearch(event) {
     try {
-        const response = await axios.get(route('professions.search'), {
-            params: {
-                search: event.query,
-            }
-        });
-        professionSuggestions.value = response.data;
+        httpSearchProfessions.search = event.query;
+        professionSuggestions.value = await httpSearchProfessions.submit(searchProfessions());
     } catch (e) {
         console.error(e);
         professionSuggestions.value = [];
@@ -71,10 +71,7 @@ function professionUpdateAutoCompleteValue(value) {
 async function editMember() {
     try {
         loading.value = true;
-        await axios.post(route('member.user.edit', {member: member.value?.id}), {
-            user_id: member.value?.user?.id ?? null,
-            profession_id: member.value?.profession?.id ?? null,
-        });
+        await httpEditMember.submit(edit( member.value?.id ?? 0));
         emit('save');
     } catch (e) {
         console.error(e);

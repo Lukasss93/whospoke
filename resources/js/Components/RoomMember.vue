@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {Member, MemberType} from "@/types";
 import Checkbox from "@/Components/Checkbox.vue";
-import axios from "axios";
+import { useHttp } from '@inertiajs/vue3';
 import {toast} from "vue3-toastify";
 import {trans} from "laravel-translator";
 import {Tippy} from "vue-tippy";
@@ -13,6 +13,10 @@ import Avatar from "primevue/avatar";
 import {computed, ref, watch} from "vue";
 import SelectButton from 'primevue/selectbutton';
 import ButtonInfo from "@/Components/ButtonInfo.vue";
+import { update as updateMemberStatus} from "@/routes/member/status";
+import { update as updateMemberType} from "@/routes/member/type";
+import updateMemberTime from "@/routes/member/time";
+import updateMemberCount from "@/routes/member/count";
 
 const props = withDefaults(defineProps<{
     canEdit: boolean;
@@ -48,6 +52,15 @@ const hasTalked = computed(() => member.value.started_at!==null && member.value.
 
 const emit = defineEmits(['avatarClick', 'timeStarted', 'statusChange']);
 
+const httpUpdateMemberStatus = useHttp<{status: boolean}>({
+    status: false,
+});
+const httpUpdateMemberType = useHttp<{type: MemberType}>({
+    type: 'default',
+})
+const httpUpdateMemberTime = useHttp();
+const httpUpdateMemberCount = useHttp();
+
 async function updateStatus(status: boolean) {
     // store the old status to revert if the request fails
     const oldStatus = member.value.status;
@@ -57,9 +70,8 @@ async function updateStatus(status: boolean) {
 
     try {
         // send the request to the server
-        await axios.post(route('member.status.update', {member: member.value.id}), {
-            status: status,
-        });
+        httpUpdateMemberStatus.status = status;
+        await httpUpdateMemberStatus.submit(updateMemberStatus(member.value.id));
     } catch (e) {
         // revert the status if the request fails
         member.value.status = oldStatus;
@@ -80,9 +92,8 @@ async function updateType(type: MemberType|null) {
 
     try {
         // send the request to the server
-        await axios.post(route('member.type.update', {member: member.value.id}), {
-            type: type,
-        });
+        httpUpdateMemberType.type = type;
+        await httpUpdateMemberType.submit(updateMemberType(member.value.id));
     } catch (e) {
         // revert the status if the request fails
         member.value.type = oldType;
@@ -101,7 +112,7 @@ async function resetTime() {
 
     try {
         // send the request to the server
-        await axios.post(route('member.time.reset', {member: member.value.id}));
+        await httpUpdateMemberTime.submit(updateMemberTime.reset(member.value.id));
     } catch (e) {
         // revert the status if the request fails
         member.value.started_at = oldStartedAt;
@@ -119,7 +130,7 @@ async function startTime() {
 
     try {
         // send the request to the server
-        await axios.post(route('member.time.start', {member: member.value.id}));
+        await httpUpdateMemberTime.submit(updateMemberTime.start(member.value.id));
     } catch (e) {
         // revert the status if the request fails
         member.value.started_at = oldValue;
@@ -140,7 +151,7 @@ async function stopTime() {
 
     try {
         // send the request to the server
-        await axios.post(route('member.time.end', {member: member.value.id}));
+        await httpUpdateMemberTime.submit(updateMemberTime.end(member.value.id));
     } catch (e) {
         // revert the status if the request fails
         member.value.ended_at = oldEndedAt;
@@ -158,7 +169,7 @@ async function resetCount() {
 
     try {
         // send the request to the server
-        await axios.post(route('member.count.reset', {member: member.value.id}));
+        await httpUpdateMemberCount.submit(updateMemberCount.reset(member.value.id));
     } catch (e) {
         // revert the status if the request fails
         member.value.count = oldCount;
@@ -175,7 +186,7 @@ async function incrementCount() {
 
     try {
         // send the request to the server
-        await axios.post(route('member.count.increment', {member: member.value.id}));
+        await httpUpdateMemberCount.submit(updateMemberCount.increment(member.value.id));
     } catch (e) {
         // revert the status if the request fails
         member.value.count = oldCount;
@@ -192,7 +203,7 @@ async function decrementCount() {
 
     try {
         // send the request to the server
-        await axios.post(route('member.count.decrement', {member: member.value.id}));
+        await httpUpdateMemberCount.submit(updateMemberCount.decrement(member.value.id));
     } catch (e) {
         // revert the status if the request fails
         member.value.count = oldCount;

@@ -1,9 +1,16 @@
 {
+    "$schema": "https://www.schemastore.org/package.json",
     "private": true,
     "type": "module",
     "scripts": {
+        "build": "vite build",
+        "build:ssr": "vite build && vite build --ssr",
         "dev": "vite",
-        "build": "vue-tsc && vite build"
+        "format": "prettier --write resources/",
+        "format:check": "prettier --check resources/",
+        "lint": "eslint . --fix",
+        "lint:check": "eslint .",
+        "types:check": "vue-tsc --noEmit"
     },
     "web-types": "./web-types.json",
     "devDependencies": {
@@ -13,18 +20,19 @@
         "@fortawesome/free-regular-svg-icons": "^6.5.2",
         "@fortawesome/free-solid-svg-icons": "^6.5.2",
         "@fortawesome/vue-fontawesome": "^3.0.6",
-        "@inertiajs/vue3": "^2.0",
+        "@inertiajs/vite": "^3.0",
+        "@inertiajs/vue3": "^3.0",
+        "@laravel/vite-plugin-wayfinder": "^0.1.7",
         "@tailwindcss/forms": "^0.5.3",
         "@types/luxon": "^3.4.2",
-        "@vitejs/plugin-vue": "^5.0.0",
+        "@vitejs/plugin-vue": "^6.0.0",
         "@vueuse/core": "^10.9.0",
         "@vueuse/motion": "^2.1.0",
         "@vueuse/sound": "^2.0.1",
         "autoprefixer": "^10.4.12",
-        "axios": "^1.6.4",
         "laravel-echo": "^1.16.1",
         "laravel-translator": "^1.1.1",
-        "laravel-vite-plugin": "^1.0",
+        "laravel-vite-plugin": "^3.0",
         "luxon": "^3.4.4",
         "maska": "^2.1.11",
         "postcss": "^8.4.31",
@@ -34,7 +42,7 @@
         "sass": "^1.77.2",
         "tailwindcss": "^3.2.1",
         "typescript": "^5.0.2",
-        "vite": "^5.0",
+        "vite": "^8.0",
         "vue": "^3.5.0",
         "vue-country-flag-next": "^2.3.2",
         "vue-sequential-entrance": "^1.1.3",
@@ -44,7 +52,12 @@
         "vue-tsc": "^2.0.26",
         "vue3-toastify": "^0.2.1"
     },
-    "dependencies": {
-        "memoize": "^10.0.0"
+    "optionalDependencies": {
+        "@rollup/rollup-linux-x64-gnu": "4.9.5",
+        "@rollup/rollup-win32-x64-msvc": "4.9.5",
+        "@tailwindcss/oxide-linux-x64-gnu": "^4.0.1",
+        "@tailwindcss/oxide-win32-x64-msvc": "^4.0.1",
+        "lightningcss-linux-x64-gnu": "^1.29.1",
+        "lightningcss-win32-x64-msvc": "^1.29.1"
     }
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {Head, usePage} from '@inertiajs/vue3';
+import {Head, useHttp, usePage} from '@inertiajs/vue3';
 import {useClipboard, useStorage} from '@vueuse/core'
 import {computed, onMounted, onUnmounted, ref, toRaw, watch} from "vue";
 import {Member, MemberRole, Room, User} from "@/types";
@@ -8,7 +8,6 @@ import Footer from "@/Components/Footer.vue";
 import BackgroundPattern from "@/Components/BackgroundPattern.vue";
 import {toast} from "vue3-toastify";
 import {Tippy} from 'vue-tippy';
-import axios from "axios";
 import {trans, trans_choice} from "laravel-translator";
 import Stopwatch from "@/Components/Stopwatch.vue";
 import RoomMember from "@/Components/RoomMember.vue";
@@ -16,7 +15,7 @@ import Avatar from 'primevue/avatar';
 import {chunk, mapRange} from "@/Support/Helpers";
 import ButtonLogout from "@/Components/ButtonLogout.vue";
 import ButtonLogin from "@/Components/ButtonLogin.vue";
-import EditMemberModal from "@/Modals/EditMemberModal.vue";
+import EditMemberModal from "@/modals/EditMemberModal.vue";
 import Widget from "@/Components/Widget.vue";
 import Dropdown from 'primevue/dropdown';
 import {DateTime} from "luxon";
@@ -24,16 +23,13 @@ import Button from 'primevue/button';
 import ToggleButton from 'primevue/togglebutton';
 import ProgressBar from 'primevue/progressbar';
 import Tag from 'primevue/tag';
-import { useWindowFocus } from '@vueuse/core';
-import memoize from 'memoize';
 import bellSound from "@sound/bell.mp3";
 import {useSound} from '@vueuse/sound';
-
-const focused = useWindowFocus();
-const getServerVersion = memoize(async()=>{
-    const response = await axios.get(route('version'));
-    return response.data.version;
-},{maxAge:1000*60*60});
+import { reset as roomReset } from '@/routes/room';
+import { status as professionsStatus } from '@/routes/room/professions';
+import { online as membersOnline, pending as membersPending } from '@/routes/room/members';
+import { end as stopMembersTime } from '@/routes/room/members/time';
+import { start as timeStart, stop as timeStop } from '@/routes/room/time';
 
 const checkedSound = useSound(bellSound, {
     volume: 0.01
@@ -164,6 +160,16 @@ const membersToRender = computed(() => {
     }
 });
 
+const httpReset = useHttp();
+const httpShowProfessions = useHttp<{show: boolean}>({
+    show: false,
+});
+const httpSetMembersStatus = useHttp();
+const httpTime = useHttp();
+const httpStopMembersTime = useHttp<{except: number[]}>({
+    except: [],
+});
+
 watch(()=>room.value.members.filter(x => !x.status && x.type==='default' && !(x.started_at!==null && x.ended_at===null)), (newValue, oldValue) => {
     if(newValue.length === 0) {
         nextAvailableMember.value = '-';
@@ -218,7 +224,7 @@ async function reset() {
 
     try {
         // send the request to the server
-        await axios.delete(route('room.reset', {room: room.value.code}));
+        await httpReset.submit(roomReset(room.value.code));
     } catch (e) {
         // revert the status if the request fails
         room.value.members = oldMembers;
@@ -237,9 +243,8 @@ async function updateProfessionsStatus(status: boolean) {
 
     try {
         // send the request to the server
-        await axios.patch(route('room.professions.status', {room: room.value.code}), {
-            show: status,
-        });
+        httpShowProfessions.show = status;
+        await httpShowProfessions.submit(professionsStatus(room.value.code));
     } catch (e) {
         // revert the status if the request fails
         room.value.show_professions = oldStatus;
@@ -262,7 +267,7 @@ async function setMembersOnline() {
 
     try {
         // send the request to the server
-        await axios.patch(route('room.members.online', {room: room.value.code}));
+        await httpSetMembersStatus.submit(membersOnline(room.value.code));
     } catch (e) {
         // revert the status if the request fails
         room.value.members = oldMembers;
@@ -285,7 +290,7 @@ async function setMembersPending() {
 
     try {
         // send the request to the server
-        await axios.patch(route('room.members.pending', {room: room.value.code}));
+        await httpSetMembersStatus.submit(membersPending(room.value.code));
     } catch (e) {
         // revert the status if the request fails
         room.value.members = oldMembers;
@@ -302,7 +307,7 @@ async function startRoom() {
 
     try {
         // send the request to the server
-        await axios.post(route('room.time.start', {room: room.value.code}));
+        await httpTime.submit(timeStart(room.value.code));
     } catch (e) {
         // revert the status if the request fails
         room.value.started_at = oldStatus;
@@ -319,7 +324,7 @@ async function stopRoom() {
 
     try {
         // send the request to the server
-        await axios.post(route('room.time.stop', {room: room.value.code}));
+        await httpTime.submit(timeStop(room.value.code));
     } catch (e) {
         // revert the status if the request fails
         room.value.ended_at = oldStatus;
@@ -348,9 +353,8 @@ async function endOtherMembersTime(exceptMemberIds:number[]) {
 
     try{
         // send the request to the server
-        await axios.post(route('room.members.time.end', {room: room.value.code}),{
-            except: exceptMemberIds,
-        });
+        httpStopMembersTime.except = exceptMemberIds;
+        await httpStopMembersTime.submit(stopMembersTime(room.value.code));
     } catch(e){
         // revert the status if the request fails
         room.value.members
@@ -362,16 +366,6 @@ async function endOtherMembersTime(exceptMemberIds:number[]) {
         toast.error(trans('app.error'));
     }
 }
-
-watch(focused, async (value) => {
-    if(value){
-        const serverVersion = await getServerVersion();
-
-        if(page.props.app.version !== serverVersion){
-            window.location.reload();
-        }
-    }
-});
 
 onMounted(() => {
     window.Echo
@@ -603,12 +597,12 @@ onUnmounted(() => {
 
                     <!-- LOGIN BUTTON -->
                     <div class="text-center">
-                        <ButtonLogin v-if="!isLogged" size="small" :redirect="route(route().current() ?? '', route().params)"/>
+                        <ButtonLogin v-if="!isLogged" size="small"/>
                     </div>
 
                     <!-- LOGOUT BUTTON -->
                     <div class="text-center">
-                        <ButtonLogout v-if="isLogged" :redirect="route(route().current() ?? '', route().params)"/>
+                        <ButtonLogout v-if="isLogged"/>
                     </div>
 
                 </main>

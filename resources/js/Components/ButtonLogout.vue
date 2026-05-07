@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import {router} from '@inertiajs/vue3';
-import axios from "axios";
+import { useHttp } from '@inertiajs/vue3';
 import {trans} from "laravel-translator";
+import { logout } from "@/routes";
 
 const props = withDefaults(defineProps<{
     redirect?: string | null;
@@ -11,9 +12,13 @@ const props = withDefaults(defineProps<{
     reload: false,
 });
 
-async function logout() {
+const http = useHttp({
+    redirect: props.redirect,
+});
+
+async function doLogout() {
     if (!props.reload) {
-        router.visit(route('logout'), {
+        router.visit(logout(), {
             method: 'post',
             data: {
                 redirect: props.redirect
@@ -22,14 +27,14 @@ async function logout() {
         return;
     }
 
-    await axios.post(route('logout'), {redirect: props.redirect});
+    await http.submit(logout());
     location.reload();
 }
 
 </script>
 
 <template>
-    <button class="text-red-500 hover:underline" @click="logout">
+    <button class="text-red-500 hover:underline" @click="doLogout">
         {{ trans('app.logout') }}
     </button>
 </template>

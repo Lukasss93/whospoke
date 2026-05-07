@@ -4,6 +4,7 @@ import {computed} from "vue";
 import {useDark, useDateFormat, useNow} from "@vueuse/core";
 import {Link} from '@inertiajs/vue3';
 import {trans} from "laravel-translator";
+import { home } from "@/routes";
 
 withDefaults(defineProps<{
     title?: string | null;
@@ -20,7 +21,7 @@ const currentTime = useDateFormat(useNow(), 'dddd, DD MMMM YYYY HH:mm:ss', {loca
 <template>
     <header class="flex flex-col items-center gap-1 pb-4 text-center">
         <div class="flex items-center gap-2">
-            <Link :href="route('home')">
+            <Link :href="home()">
                 <ApplicationLogo :color="logoColor" :size="60" class="transition-all duration-300 ease-in-out hover:scale-110"/>
             </Link>
             <h1 class="text-3xl text-black dark:text-white uppercase font-bold">

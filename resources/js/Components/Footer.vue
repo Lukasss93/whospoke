@@ -8,6 +8,7 @@ import Tag from 'primevue/tag';
 import IconWindows from "@/Components/IconWindows.vue";
 import IconLinux from "@/Components/IconLinux.vue";
 import IconMac from "@/Components/IconMac.vue";
+import { set as setLocale } from "@/routes/locale";
 
 const locale = document.getElementsByTagName('html')[0].getAttribute('lang');
 
@@ -69,7 +70,7 @@ const { system, store } = useColorMode();
         <!-- LANGUAGES -->
         <div class="inline-flex gap-1">
             <template v-for="({code, name, country}, index) in langs">
-                <a :href="route('locale.set', {locale: code})"
+                <a :href="setLocale.url(code)"
                    class="lang-button inline-flex justify-center items-center gap-0.5" :data-active="locale===code">
                     <country-flag :country='country' size='small' />
                     <span>{{ name }}</span>

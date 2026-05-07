@@ -1,20 +1,36 @@
-/.phpunit.cache
+# IDEs
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+
+# NPM
 /node_modules
+npm-debug.log
+
+# COMPOSER
+/vendor
+composer.phar
+
+# TEST
+/.phpunit.cache
+.phpunit.result.cache
+
+# IDEA API
+/.api
+
+# LARAVEL
 /public/build
 /public/hot
 /public/storage
+/public/version.json
 /storage/*.key
-/vendor
+/storage/pail
+/bootstrap/ssr
 .env
 .env.backup
 .env.production
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
-auth.json
-npm-debug.log
-yarn-error.log
-/.fleet
-/.idea
-/.vscode
-vite.config.js.*
+
+# Laravel Wayfinder
+/resources/js/routes
