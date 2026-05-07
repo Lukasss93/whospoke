@@ -44,12 +44,12 @@ const hasOpacity = computed(() => !isDefault.value || member.value.status);
         <div v-tippy="member.profession?.name"
              v-if="showProfession"
              :style="{'background-color':member.profession?.color || '#000000'}"
-             :class="{'!opacity-40':hasOpacity}"
+             :class="{'opacity-40!':hasOpacity}"
              class="text-white px-2 min-w-10 text-center font-bold text-sm items-center justify-center inline-flex">
             {{ member.profession?.abbreviation || '-'}}
         </div>
 
-        <div :class="{'!opacity-40':hasOpacity}"
+        <div :class="{'opacity-40!':hasOpacity}"
              class="flex flex-col gap-1 w-full bg-slate-800 p-1">
             <div class="flex items-center gap-1">
                 <!-- Avatar -->
@@ -60,7 +60,7 @@ const hasOpacity = computed(() => !isDefault.value || member.value.status);
                             :style="{'background-color':member.color}"
                             shape="circle"/>
 
-                    <div v-if="isOnline" class="absolute bottom-[-3px] right-[-3px] inline-block size-3 bg-green-500 rounded-full border-2 border-gray-800"></div>
+                    <div v-if="isOnline" class="absolute -bottom-0.75 -right-0.75 inline-block size-3 bg-green-500 rounded-full border-2 border-gray-800"></div>
                 </div>
 
                 <!-- Name -->

@@ -117,7 +117,7 @@ function joinRoom() {
                                     v-model:type="roomForm.type"
                                     v-model:errors="roomForm.errors"/>
 
-                        <Divider align="center" class="lg:w-96 !my-2" pt:content:class="uppercase text-sm rounded-sm !px-3 border border-surface-200 dark:border-surface-600">
+                        <Divider align="center" class="lg:w-96 my-2!" pt:content:class="uppercase text-sm rounded-sm !px-3 border border-surface-200 dark:border-surface-600">
                             <b>{{ trans('app.or') }}</b>
                         </Divider>
 
@@ -134,7 +134,7 @@ function joinRoom() {
                         </InputGroup>
 
                         <div v-if="isLogged && rooms.length>0" class="flex flex-col items-center gap-1">
-                            <div class="border-b-[1px] w-64 my-2 border-gray-500"></div>
+                            <div class="border-b w-64 my-2 border-gray-500"></div>
                             <p class="text-sm uppercase font-bold text-gray-600 dark:text-gray-400">
                                 {{ trans('app.your_rooms')}}
                             </p>
@@ -162,7 +162,7 @@ function joinRoom() {
                             </table>
                         </div>
 
-                        <div class="border-b-[1px] w-64 my-2 border-gray-500" v-if="isLogged"></div>
+                        <div class="border-b w-64 my-2 border-gray-500" v-if="isLogged"></div>
 
                         <ButtonLogout v-if="isLogged"/>
                     </div>

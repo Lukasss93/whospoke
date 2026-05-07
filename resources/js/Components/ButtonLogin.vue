@@ -50,7 +50,7 @@ async function localLogin() {
         <!-- SLACK LOGIN -->
         <Button v-if="!$page.props.app.isLocal && $page.props.auth.modes.slack"
                 class="w-full font-medium"
-                :class="{'text-xs !py-1 !px-2': size === 'small', '!text-lg !py-1': size === 'large'}"
+                :class="{'text-xs py-1! px-2!': size === 'small', 'text-lg! py-1!': size === 'large'}"
                 :size="sizeForButton"
                 severity="help"
                 @click="loginWithSlack">
@@ -60,7 +60,7 @@ async function localLogin() {
         <!-- LOCAL LOGIN -->
         <Button v-if="$page.props.app.isLocal"
                 class="w-full font-medium"
-                :class="{'text-xs !py-1 !px-2': size === 'small', '!text-lg !py-1': size === 'large'}"
+                :class="{'text-xs py-1! px-2!': size === 'small', 'text-lg! py-1!': size === 'large'}"
                 :size="sizeForButton"
                 label="Local Login"
                 severity="warning"

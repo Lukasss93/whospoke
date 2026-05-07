@@ -17,13 +17,13 @@ defineEmits(['reset', 'decrement', 'increment']);
 
 <template>
     <div class="flex gap-1">
-        <PrimaryButton class="!px-1" @click="$emit('reset')" v-if="canEdit">
+        <PrimaryButton class="px-1!" @click="$emit('reset')" v-if="canEdit">
             <font-awesome-icon icon="fa-solid fa-rotate-left" fixed-width/>
         </PrimaryButton>
-        <DangerButton class="!px-1" @click="$emit('decrement')" v-if="canEdit">
+        <DangerButton class="px-1!" @click="$emit('decrement')" v-if="canEdit">
             <font-awesome-icon icon="fa-solid fa-minus"/>
         </DangerButton>
-        <SuccessButton class="!px-1" @click="$emit('increment')" v-if="canEdit">
+        <SuccessButton class="px-1!" @click="$emit('increment')" v-if="canEdit">
             <font-awesome-icon icon="fa-solid fa-plus"/>
         </SuccessButton>
 

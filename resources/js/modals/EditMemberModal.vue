@@ -111,7 +111,7 @@ async function editMember() {
                     <div class="inline-flex">
                         <Avatar icon="pi pi-user"
                                 v-if="!option.avatar"
-                                class="!bg-gray-400 dark:!bg-gray-900"
+                                class="bg-gray-400! dark:bg-gray-900!"
                                 shape="circle"/>
 
                         <Avatar v-if="option.avatar"

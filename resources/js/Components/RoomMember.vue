@@ -239,12 +239,12 @@ watch(() => member.value.status, (status) => emit('statusChange', status));
         <div v-tippy="member.profession?.name"
              v-if="showProfession"
              :style="{'background-color':member.profession?.color || '#000000'}"
-             :class="{'!opacity-40':hasOpacity}"
+             :class="{'opacity-40!':hasOpacity}"
              class="text-white px-2 rounded-sm min-w-10 text-center font-bold text-sm items-center justify-center inline-flex">
             {{ member.profession?.abbreviation || '-'}}
         </div>
 
-        <div :class="{'!opacity-60':hasOpacity}"
+        <div :class="{'opacity-60!':hasOpacity}"
              class="flex flex-col gap-1 w-full bg-surface-300 dark:bg-surface-800 border border-gray-400 dark:border-gray-700 p-1 rounded-md">
             <div class="flex items-center gap-1">
 
@@ -274,7 +274,7 @@ watch(() => member.value.status, (status) => emit('statusChange', status));
                             @click="avatarClick"
                             shape="circle"/>
 
-                    <div v-if="isOnline" class="absolute bottom-[-3px] right-[-3px] inline-block size-3 bg-green-500 rounded-full border-2 border-gray-300 dark:border-gray-800"></div>
+                    <div v-if="isOnline" class="absolute -bottom-0.75 -right-0.75 inline-block size-3 bg-green-500 rounded-full border-2 border-gray-300 dark:border-gray-800"></div>
                 </div>
 
                 <!-- Name -->
@@ -292,13 +292,13 @@ watch(() => member.value.status, (status) => emit('statusChange', status));
 
                 <!-- Time Controls -->
                 <div class="hidden sm:flex gap-1" v-if="showTime && canEdit && advancedMode && isDefault">
-                    <ButtonInfo class="!px-1.5" @click="resetTime">
+                    <ButtonInfo class="px-1.5!" @click="resetTime">
                         <font-awesome-icon icon="fa-solid fa-rotate-left" fixed-width/>
                     </ButtonInfo>
-                    <SuccessButton class="!px-1.5" @click="startTime" v-if="!isTalking && !hasTalked">
+                    <SuccessButton class="px-1.5!" @click="startTime" v-if="!isTalking && !hasTalked">
                         <font-awesome-icon icon="fa-solid fa-play" fixed-width/>
                     </SuccessButton>
-                    <DangerButton class="!px-1.5" @click="stopTime" v-if="isTalking || hasTalked" :disabled="hasTalked">
+                    <DangerButton class="px-1.5!" @click="stopTime" v-if="isTalking || hasTalked" :disabled="hasTalked">
                         <font-awesome-icon icon="fa-solid fa-stop" fixed-width/>
                     </DangerButton>
                 </div>
@@ -360,13 +360,13 @@ watch(() => member.value.status, (status) => emit('statusChange', status));
 
                 <!-- Time Controls -->
                 <div class="flex gap-1" v-if="canEdit && advancedMode && isDefault">
-                    <ButtonInfo class="!px-1.5" @click="resetTime">
+                    <ButtonInfo class="px-1.5!" @click="resetTime">
                         <font-awesome-icon icon="fa-solid fa-rotate-left" fixed-width/>
                     </ButtonInfo>
-                    <SuccessButton class="!px-1.5" @click="startTime" v-if="!isTalking && !hasTalked">
+                    <SuccessButton class="px-1.5!" @click="startTime" v-if="!isTalking && !hasTalked">
                         <font-awesome-icon icon="fa-solid fa-play" fixed-width/>
                     </SuccessButton>
-                    <DangerButton class="!px-1.5" @click="stopTime" v-if="isTalking || hasTalked" :disabled="hasTalked">
+                    <DangerButton class="px-1.5!" @click="stopTime" v-if="isTalking || hasTalked" :disabled="hasTalked">
                         <font-awesome-icon icon="fa-solid fa-stop" fixed-width/>
                     </DangerButton>
                 </div>

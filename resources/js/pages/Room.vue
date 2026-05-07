@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {Head, useHttp, usePage} from '@inertiajs/vue3';
 import {useClipboard, useStorage} from '@vueuse/core'
-import {computed, onMounted, onUnmounted, ref, toRaw, watch} from "vue";
+import {computed, onUnmounted, ref, toRaw, watch} from "vue";
 import {Member, MemberRole, Room, User} from "@/types";
 import Header from "@/Components/Header.vue";
 import Footer from "@/Components/Footer.vue";
@@ -458,12 +458,12 @@ onUnmounted(() => {
                         <div class="grid grid-cols-4 gap-1 lg:col-span-6">
                             <Button :label="trans('app.member.status.default.all')"
                                     v-tooltip.top="trans('app.member.status.except')"
-                                    class="text-xs !p-1 text-balance"
+                                    class="text-xs p-1! text-balance"
                                     @click="setMembersOnline"
                                     severity="secondary" outlined />
                             <Button :label="trans('app.member.status.pending.all')"
                                     v-tooltip.top="trans('app.member.status.except')"
-                                    class="text-xs !p-1 text-balance"
+                                    class="text-xs p-1! text-balance"
                                     @click="setMembersPending"
                                     severity="secondary" outlined />
                             <ToggleButton :modelValue="room.show_professions"
@@ -516,7 +516,7 @@ onUnmounted(() => {
                                     {{ nextAvailableMember }}
                                 </div>
                                 <Tag v-if="isSessionCompleted"
-                                     severity="success" class="!py-0.5"
+                                     severity="success" class="py-0.5!"
                                      :value="trans('app.room.completed')" />
                             </Widget>
                         </div>
@@ -537,7 +537,7 @@ onUnmounted(() => {
 
                     <!-- PROGRESS BAR -->
                     <ProgressBar :value="membersSpokePercentual" v-if="room.type==='status'"
-                                 class="mb-2 !h-1 !rounded-xs !bg-surface-300 dark:!bg-surface-800" :showValue="false"/>
+                                 class="mb-2 h-1! rounded-xs! bg-surface-300! dark:bg-surface-800!" :showValue="false"/>
 
                     <!-- MEMBERS -->
                     <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-2 mb-2">

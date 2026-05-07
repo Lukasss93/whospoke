@@ -58,7 +58,7 @@ useEchoPresence(`room.${room.value.id}.online`)
                 <!-- TIME -->
                 <WidgetMini :title="trans('app.widget.time')">
                     <Stopwatch
-                        class="!text-white !text-base !font-normal !font-sans"
+                        class="text-white! text-base! font-normal! font-sans!"
                         :started="room.started_at ? new Date(room.started_at) : null"
                         :ended="room.ended_at ? new Date(room.ended_at) : null"
                     />
@@ -74,7 +74,7 @@ useEchoPresence(`room.${room.value.id}.online`)
 
             <!-- PROGRESS BAR -->
             <ProgressBar :value="membersSpokePercentual" v-if="room.type==='status'"
-                         class="my-1 !h-1 !rounded-none !bg-surface-800"
+                         class="my-1 h-1! rounded-none! bg-surface-800!"
                          :showValue="false"/>
 
             <!-- MEMBERS -->
