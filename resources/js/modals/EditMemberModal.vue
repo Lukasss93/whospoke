@@ -175,6 +175,6 @@ async function editMember() {
     </Dialog>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 
 </style>

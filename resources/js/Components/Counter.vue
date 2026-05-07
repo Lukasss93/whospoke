@@ -28,12 +28,12 @@ defineEmits(['reset', 'decrement', 'increment']);
         </SuccessButton>
 
         <span
-            class="bg-gray-400 dark:bg-gray-900 px-2 text-xl text-black dark:text-white font-mono rounded inline-block">
+            class="bg-gray-400 dark:bg-gray-900 px-2 text-xl text-black dark:text-white font-mono rounded-sm inline-block">
             {{ counter }}
         </span>
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 
 </style>

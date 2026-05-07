@@ -38,7 +38,7 @@ const proxyChecked = computed({
             :value="value"
             :disabled="disabled"
             v-model="proxyChecked"
-            class="size-full cursor-pointer disabled:cursor-default rounded bg-red-700 dark:bg-red-900 border-red-500 dark:border-red-700 text-green-600 shadow-sm focus:ring-gray-500 dark:focus:ring-gray-600 dark:focus:ring-offset-gray-800"
+            class="size-full cursor-pointer disabled:cursor-default rounded-sm bg-red-700 dark:bg-red-900 border-red-500 dark:border-red-700 text-green-600 shadow-xs focus:ring-gray-500 dark:focus:ring-gray-600 dark:focus:ring-offset-gray-800"
         />
     </div>
 </template>

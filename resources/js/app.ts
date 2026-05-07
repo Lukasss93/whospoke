@@ -8,21 +8,12 @@ import * as faSolidIcons from '@fortawesome/free-solid-svg-icons';
 import {MotionPlugin} from '@vueuse/motion';
 import VueAnimXYZ from '@animxyz/vue3';
 import PrimeVue from 'primevue/config';
-import Aura from '@/presets/aura';
+import AuraPreset from './preset';
 import ConfirmationService from 'primevue/confirmationservice';
 import ToastService from 'primevue/toastservice';
-import 'vue3-toastify/dist/index.css';
-import 'tippy.js/dist/tippy.css';
-import 'tippy.js/themes/translucent.css';
-import 'tippy.js/themes/material.css';
-import 'tippy.js/themes/light-border.css';
-import 'tippy.js/themes/light.css';
-import '@animxyz/core';
-import 'primeicons/primeicons.css';
 import Tooltip from 'primevue/tooltip';
 import { usePassThrough } from "primevue/passthrough";
 import CountryFlag from 'vue-country-flag-next';
-import {useVersion} from "@/composables/useVersion";
 import AppLayout from "@/layout/AppLayout.vue";
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
@@ -40,23 +31,6 @@ library.add(faSolidIcons.faCircleNotch);
 library.add(faSolidIcons.faUser);
 library.add(faSolidIcons.faBroadcastTower);
 
-const CustomPreset = usePassThrough(
-    Aura,
-    {
-        directives: {
-            tooltip: {
-                text: {
-                    class: ['!text-xs !py-1 !px-2']
-                }
-            }
-        }
-    },
-    {
-        mergeSections: true,
-        mergeProps: true,
-    }
-);
-
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     layout: () => AppLayout,
@@ -71,12 +45,17 @@ createInertiaApp({
             })
             .use(VueTippy)
             .use(PrimeVue, {
-                unstyled: true,
-                pt: CustomPreset,
-                ptOptions: {
-                    mergeSections: true,
-                    mergeProps: true,
-                }
+                theme: {
+                    preset: AuraPreset,
+                    options: {
+                        darkModeSelector: '.dark',
+                        cssLayer: {
+                            name: 'primevue',
+                            order: 'theme, base, primevue'
+                        }
+                    }
+                },
+                ripple: true
             })
             .use(ConfirmationService)
             .use(ToastService)

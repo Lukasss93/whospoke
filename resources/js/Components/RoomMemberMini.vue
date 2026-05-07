@@ -104,5 +104,5 @@ const hasOpacity = computed(() => !isDefault.value || member.value.status);
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 </style>

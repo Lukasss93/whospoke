@@ -101,7 +101,9 @@ onUnmounted(() => {
     </div>
 </template>
 
-<style lang="scss">
+<style>
+@reference "../../css/app.css";
+
 body {
     @apply bg-slate-900 text-white;
     @apply overflow-x-hidden;

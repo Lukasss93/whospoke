@@ -117,7 +117,7 @@ function joinRoom() {
                                     v-model:type="roomForm.type"
                                     v-model:errors="roomForm.errors"/>
 
-                        <Divider align="center" class="lg:w-96 !my-2" pt:content:class="uppercase text-sm rounded !px-3 border border-surface-200 dark:border-surface-600">
+                        <Divider align="center" class="lg:w-96 !my-2" pt:content:class="uppercase text-sm rounded-sm !px-3 border border-surface-200 dark:border-surface-600">
                             <b>{{ trans('app.or') }}</b>
                         </Divider>
 

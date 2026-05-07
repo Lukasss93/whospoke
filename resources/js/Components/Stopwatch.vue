@@ -22,5 +22,5 @@ useIntervalFn(() => {
     <div class="text-3xl font-bold text-black dark:text-white font-mono">{{ time.minutes }}:{{ time.seconds }}</div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 </style>

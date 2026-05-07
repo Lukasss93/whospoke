@@ -7,7 +7,7 @@
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .bg-pattern {
     background: url('../../img/pattern.svg');
     background-size: 30%;

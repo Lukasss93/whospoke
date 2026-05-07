@@ -1,8 +1,16 @@
-@import "prime.css";
+@import "tailwindcss";
+@import 'tailwindcss-primeui';
+@import "./prime.css";
+@import 'vue3-toastify/dist/index.css';
+@import 'tippy.js/dist/tippy.css';
+@import 'tippy.js/themes/translucent.css';
+@import 'tippy.js/themes/material.css';
+@import 'tippy.js/themes/light-border.css';
+@import 'tippy.js/themes/light.css';
+@import '@animxyz/core';
+@import 'primeicons/primeicons.css';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@custom-variant dark (&:is(.dark *));
 
 body {
     margin: 0;

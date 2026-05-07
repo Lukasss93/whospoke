@@ -235,7 +235,7 @@ watch(() => member.value.status, (status) => emit('statusChange', status));
              v-if="showProfession"
              :style="{'background-color':member.profession?.color || '#000000'}"
              :class="{'!opacity-40':hasOpacity}"
-             class="text-white px-2 rounded min-w-10 text-center font-bold text-sm items-center justify-center inline-flex">
+             class="text-white px-2 rounded-sm min-w-10 text-center font-bold text-sm items-center justify-center inline-flex">
             {{ member.profession?.abbreviation || '-'}}
         </div>
 
@@ -370,7 +370,7 @@ watch(() => member.value.status, (status) => emit('statusChange', status));
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .loading {
     --loading-color: rgba(52, 211, 153, 0.6);
     --loading-gap: -1px;

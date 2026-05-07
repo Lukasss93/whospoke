@@ -81,7 +81,8 @@ const { system, store } = useColorMode();
     </footer>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
+@reference "../../css/app.css";
 .lang-button {
     &[data-active="false"] {
         @apply cursor-pointer text-blue-500 hover:underline;

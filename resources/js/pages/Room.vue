@@ -539,7 +539,7 @@ onUnmounted(() => {
 
                     <!-- PROGRESS BAR -->
                     <ProgressBar :value="membersSpokePercentual" v-if="room.type==='status'"
-                                 class="mb-2 !h-1 !rounded-sm !bg-surface-300 dark:!bg-surface-800" :showValue="false"/>
+                                 class="mb-2 !h-1 !rounded-xs !bg-surface-300 dark:!bg-surface-800" :showValue="false"/>
 
                     <!-- MEMBERS -->
                     <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-2 mb-2">
@@ -613,12 +613,14 @@ onUnmounted(() => {
     </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
+@reference "../../css/app.css";
+
 .live-badge {
     @apply inline-block px-4;
     @apply bg-red-500 text-white;
     @apply font-bold text-2xl whitespace-nowrap;
-    @apply rounded animate-pulse;
+    @apply rounded-sm animate-pulse;
 }
 
 .like-button {
