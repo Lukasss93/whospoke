@@ -1,4 +1,4 @@
-FROM chialab/php-dev:8.3-apache
+FROM chialab/php-dev:8.5-apache
 
 ARG USERNAME=app
 ARG USER_UID=1000
