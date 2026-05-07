@@ -30,6 +30,7 @@ import { status as professionsStatus } from '@/routes/room/professions';
 import { online as membersOnline, pending as membersPending } from '@/routes/room/members';
 import { end as stopMembersTime } from '@/routes/room/members/time';
 import { start as timeStart, stop as timeStop } from '@/routes/room/time';
+import {useEcho, useEchoPresence} from "@laravel/echo-vue";
 
 const checkedSound = useSound(bellSound, {
     volume: 0.01
@@ -372,40 +373,32 @@ async function endOtherMembersTime(exceptMemberIds:number[]) {
     }
 }
 
-onMounted(() => {
-    window.Echo
-        .channel(`room.${room.value.id}`)
-        .listen('RoomChangedEvent', (data: { room: Room }) => {
-            room.value = data.room;
-        });
-
-    if(page.props.auth.user !== null){
-        window.Echo
-            .channel(`room.${room.value.id}.editor.${page.props.auth.user.id}`)
-            .listen('EditorChangedEvent', (data: { room: Room, isMyRoom: boolean, userRole: MemberRole }) => {
-                room.value = data.room;
-                isMyRoom.value = data.isMyRoom;
-                userRole.value = data.userRole;
-            });
-    }
-
-    window.Echo
-        .join(`room.${room.value.id}.online`)
-        .here((users: User[]) => {
-            onlineUsers.value = users;
-            onlinePresence.value = true;
-        })
-        .joining((user: User) => {
-            onlineUsers.value.push(user);
-        })
-        .leaving((user: User) => {
-            onlineUsers.value = onlineUsers.value.filter(x => x.id !== user.id);
-        });
+useEcho<{room: Room}>(`room.${room.value.id}`, 'RoomChangedEvent', (data) => {
+    room.value = data.room;
 });
 
+if(page.props.auth.user !== null){
+    useEcho<{ room: Room, isMyRoom: boolean, userRole: MemberRole }>(`room.${room.value.id}.editor.${page.props.auth.user.id}`, 'EditorChangedEvent', (data) => {
+        room.value = data.room;
+        isMyRoom.value = data.isMyRoom;
+        userRole.value = data.userRole;
+    });
+}
+
+useEchoPresence(`room.${room.value.id}.online`)
+    .channel()
+    .here((users: User[]) => {
+        onlineUsers.value = users;
+        onlinePresence.value = true;
+    })
+    .joining((user: User) => {
+        onlineUsers.value.push(user);
+    })
+    .leaving((user: User) => {
+        onlineUsers.value = onlineUsers.value.filter(x => x.id !== user.id);
+    });
+
 onUnmounted(() => {
-    window.Echo.leave(`room.${room.value.id}`);
-    window.Echo.leave(`room.${room.value.id}.online`);
     onlinePresence.value = false;
 });
 

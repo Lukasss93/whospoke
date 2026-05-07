@@ -9,6 +9,7 @@ import RoomMemberMini from "@/Components/RoomMemberMini.vue";
 import {trans} from "laravel-translator";
 import WidgetMini from "@/Components/WidgetMini.vue";
 import Stopwatch from "@/Components/Stopwatch.vue";
+import {useEcho, useEchoPresence} from "@laravel/echo-vue";
 
 const { baseRoom } = defineProps<{
     baseRoom: Room;
@@ -33,24 +34,15 @@ const membersToRender = computed(() => {
     });
 });
 
-onMounted(() => {
-    window.Echo
-        .channel(`room.${room.value.id}`)
-        .listen('RoomChangedEvent', (data: { room: Room }) => {
-            room.value = data.room;
-        });
-
-    window.Echo
-        .join(`room.${room.value.id}.online`)
-        .here((users: User[]) => onlineUsers.value = users)
-        .joining((user: User) => onlineUsers.value.push(user))
-        .leaving((user: User) => onlineUsers.value = onlineUsers.value.filter(x => x.id !== user.id));
+useEcho<{room: Room}>(`room.${room.value.id}`, 'RoomChangedEvent', (data) => {
+    room.value = data.room;
 });
 
-onUnmounted(() => {
-    window.Echo.leave(`room.${room.value.id}`);
-    window.Echo.leave(`room.${room.value.id}.online`);
-});
+useEchoPresence(`room.${room.value.id}.online`)
+    .channel()
+    .here((users: User[]) => onlineUsers.value = users)
+    .joining((user: User) => onlineUsers.value.push(user))
+    .leaving((user: User) => onlineUsers.value = onlineUsers.value.filter(x => x.id !== user.id));
 </script>
 
 <template>

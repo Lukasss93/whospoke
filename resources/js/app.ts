@@ -1,5 +1,5 @@
-import './bootstrap';
 import {createInertiaApp} from '@inertiajs/vue3';
+import { configureEcho } from '@laravel/echo-vue';
 import Vue3Toastify from 'vue3-toastify';
 import VueTippy from 'vue-tippy';
 import {FontAwesomeIcon} from '@fortawesome/vue-fontawesome';
@@ -12,7 +12,6 @@ import AuraPreset from './preset';
 import ConfirmationService from 'primevue/confirmationservice';
 import ToastService from 'primevue/toastservice';
 import Tooltip from 'primevue/tooltip';
-import { usePassThrough } from "primevue/passthrough";
 import CountryFlag from 'vue-country-flag-next';
 import AppLayout from "@/layout/AppLayout.vue";
 
@@ -30,6 +29,10 @@ library.add(faSolidIcons.faMinus);
 library.add(faSolidIcons.faCircleNotch);
 library.add(faSolidIcons.faUser);
 library.add(faSolidIcons.faBroadcastTower);
+
+configureEcho({
+    broadcaster: 'reverb',
+});
 
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
