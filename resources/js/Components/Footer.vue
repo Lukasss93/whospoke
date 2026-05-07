@@ -9,8 +9,10 @@ import IconWindows from "@/Components/IconWindows.vue";
 import IconLinux from "@/Components/IconLinux.vue";
 import IconMac from "@/Components/IconMac.vue";
 import { set as setLocale } from "@/routes/locale";
+import {usePage} from "@inertiajs/vue3";
 
-const locale = document.getElementsByTagName('html')[0].getAttribute('lang');
+const page = usePage();
+const locale = page.props.app.locale;
 
 const langs = [
     {code: 'it', name: 'Italian', country: 'it'},

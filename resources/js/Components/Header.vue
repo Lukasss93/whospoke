@@ -2,7 +2,7 @@
 import ApplicationLogo from "@/Components/ApplicationLogo.vue";
 import {computed} from "vue";
 import {useDark, useDateFormat, useNow} from "@vueuse/core";
-import {Link} from '@inertiajs/vue3';
+import {Link, usePage} from '@inertiajs/vue3';
 import {trans} from "laravel-translator";
 import { home } from "@/routes";
 
@@ -13,8 +13,10 @@ const {
 }>();
 
 const isDark = useDark();
+const page = usePage();
+const locale = page.props.app.locale;
+
 const logoColor = computed(() => isDark.value ? 'white' : 'black');
-const locale = document.getElementsByTagName('html')[0].getAttribute('lang') || window.fallbackLocale;
 const currentTime = useDateFormat(useNow(), 'dddd, DD MMMM YYYY HH:mm:ss', {locales: locale});
 </script>
 

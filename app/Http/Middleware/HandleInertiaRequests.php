@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -33,9 +34,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'auth' => [
                 'user' => $request->user(),
-                'botUsername' => config('nutgram.config.bot_name'),
                 'modes' => [
-                    'telegram' => config('auth.modes.telegram'),
                     'slack' => config('auth.modes.slack'),
                 ],
             ],
@@ -43,11 +42,13 @@ class HandleInertiaRequests extends Middleware
                 'name' => config('app.name'),
                 'version' => config('app.version'),
                 'isLocal' => app()->isLocal(),
+                'locale' => App::currentLocale(),
             ],
             'developer' => [
                 'name' => config('developer.name'),
                 'github' => config('developer.github'),
             ],
+            'query' => $request->query(),
         ];
     }
 }

@@ -13,7 +13,6 @@ class UserResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'telegram_id' => $this->telegram_id,
             'name' => $this->name,
             'email' => $this->email,
             'email_verified_at' => $this->email_verified_at,

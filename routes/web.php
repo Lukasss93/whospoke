@@ -17,7 +17,6 @@ Route::middleware('guest')->group(function () {
     if (app()->isLocal()) {
         Route::get('auth/local', [LoginController::class, 'local'])->name('login.local');
     }
-    Route::get('auth/telegram', [LoginController::class, 'telegramCallback'])->name('login.telegram');
 
     Route::get('auth/slack/redirect', [LoginController::class, 'slackRedirect'])->name('login.slack.redirect');
     Route::get('auth/slack/callback', [LoginController::class, 'slackCallback'])->name('login.slack.callback');

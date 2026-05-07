@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import ApplicationLogo from "@/Components/ApplicationLogo.vue";
 import {useDateFormat, useNow} from "@vueuse/core";
-import {Link} from '@inertiajs/vue3';
+import {Link, usePage} from '@inertiajs/vue3';
 import {trans} from "laravel-translator";
-import { home } from "@/routes";
+import {home} from "@/routes";
 
 const {
     title = trans('app.name'),
@@ -11,7 +11,9 @@ const {
     title?: string | null;
 }>();
 
-const locale = document.getElementsByTagName('html')[0].getAttribute('lang') || window.fallbackLocale;
+const page = usePage();
+const locale = page.props.app.locale;
+
 const currentTime = useDateFormat(useNow(), 'dddd, DD MMMM YYYY HH:mm:ss', {locales: locale});
 </script>
 

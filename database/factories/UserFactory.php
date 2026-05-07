@@ -19,7 +19,6 @@ class UserFactory extends Factory
     {
         return [
             'id' => fake()->unique()->randomNumber(8, true),
-            'telegram_id' => fake()->unique()->randomNumber(8),
             'slack_id' => fake()->unique()->randomNumber(8),
             'name' => fake()->name(),
             'email' => null,

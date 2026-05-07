@@ -39,14 +39,6 @@ async function localLogin() {
 
 <template>
     <div class="inline-flex flex-col gap-2 items-center">
-        <!-- TELEGRAM LOGIN -->
-        <LoginWidget v-if="!$page.props.app.isLocal && $page.props.auth.modes.telegram"
-                     :bot-username="$page.props.auth.botUsername"
-                     :redirect-url="login.telegram.url({query: {redirect: redirect}})"
-                     corner-radius="5"
-                     :size="size"
-                     :user-photo="false"/>
-
         <!-- SLACK LOGIN -->
         <Button v-if="!$page.props.app.isLocal && $page.props.auth.modes.slack"
                 class="w-full font-medium"
