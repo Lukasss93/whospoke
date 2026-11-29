@@ -1,16 +1,18 @@
-FROM chialab/php-dev:8.5-apache
+FROM php:8.6-fpm
 
 ARG USERNAME=app
 ARG USER_UID=1000
 ARG USER_GID=$USER_UID
-ARG NODE_VERSION=24
+ARG NODE_VERSION=22
 
-ENV APACHE_RUN_USER="www-data"
 ENV COMPOSER_CACHE_DIR=/home/$USERNAME/.composer
 ENV NPM_CONFIG_CACHE=/home/$USERNAME/.npm
 
 # install core dependencies
-RUN apt update && apt install -y sudo curl nano htop bind9-host traceroute
+RUN apt-get update && apt-get install -y \
+    sudo curl nano htop bind9-host traceroute libtool unzip \
+    libfreetype-dev libicu-dev libjpeg62-turbo-dev libonig-dev \
+    libpng-dev libpq-dev libwebp-dev libzip-dev wget
 
 # configure user
 RUN groupadd --gid $USER_GID $USERNAME
@@ -29,16 +31,32 @@ RUN mkdir -p /home/$USERNAME/.npm
 RUN chown -R $USERNAME:$USERNAME /home/$USERNAME/.npm
 RUN chmod -R 775 /home/$USERNAME/.npm
 
+# install composer
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+
 # install nodejs
 RUN curl -fsSL https://deb.nodesource.com/setup_$NODE_VERSION.x | bash -
 RUN apt install -y nodejs
 
-# install pcntl
-RUN install-php-extensions pcntl
+# install PHP extensions for Laravel, image processing, and database connections
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp
+RUN docker-php-ext-install -j"$(nproc)" \
+    bcmath exif gd intl mbstring pcntl pdo_mysql pdo_pgsql sockets zip
+
+# install PIE
+COPY --from=ghcr.io/php/pie:bin /pie /usr/local/bin/pie
+
+# install Redis and Xdebug
+RUN pie install --no-interaction --no-cache 'phpredis/phpredis:~6.4.0@RC'
+RUN pie install --no-interaction --no-cache --skip-enable-extension 'xdebug/xdebug:~3.6.0@alpha'
 
 # set aliases
 RUN echo "alias ll='ls -la'" >> /home/$USERNAME/.bashrc
 RUN echo "alias a='php /var/www/html/artisan'" >> /home/$USERNAME/.bashrc
+
+# init coverage dir
+RUN mkdir -p /opt/phpstorm-coverage
+RUN chown $USERNAME:$USERNAME /opt/phpstorm-coverage
 
 # set user
 USER $USERNAME

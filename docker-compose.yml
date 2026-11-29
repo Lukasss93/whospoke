@@ -5,20 +5,32 @@ services:
             context: .
             dockerfile: ./.docker/Dockerfile
         ports:
-            - "80:80"
-            - "8080:8080"
             - "5173:5173"
         depends_on:
             - db
         volumes:
             - ./:/var/www/html
-            - ./.docker/000-default.conf:/etc/apache2/sites-available/000-default.conf
             - ./.docker/docker-php-ext-xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
-            - /opt/phpstorm-coverage:/opt/phpstorm-coverage
+            - ./.docker/php.ini:/usr/local/etc/php/php.ini
+            - /home/$USER/.cache/JetBrains/PhpStorm2026.3/coverage:/opt/phpstorm-coverage
         networks:
             - whospoke-network
         extra_hosts:
             - 'host.docker.internal:host-gateway'
+    nginx:
+        container_name: whospoke-nginx
+        image: nginx:alpine
+        ports:
+            - "80:80"
+            - "8080:8080"
+        depends_on:
+            - app
+        volumes:
+            - ./:/var/www/html
+            - ./.docker/nginx.conf:/etc/nginx/nginx.conf
+            - ./.docker/default.conf:/etc/nginx/conf.d/default.conf
+        networks:
+            - whospoke-network
     db:
         container_name: whospoke-db
         image: mariadb
