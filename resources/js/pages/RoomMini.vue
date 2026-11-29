@@ -9,7 +9,7 @@ import RoomMemberMini from "@/Components/RoomMemberMini.vue";
 import {trans} from "laravel-translator";
 import WidgetMini from "@/Components/WidgetMini.vue";
 import Stopwatch from "@/Components/Stopwatch.vue";
-import {useEcho, useEchoPresence} from "@laravel/echo-vue";
+import {useEchoPublic, useEchoPresence} from "@laravel/echo-vue";
 
 const { baseRoom } = defineProps<{
     baseRoom: Room;
@@ -34,7 +34,7 @@ const membersToRender = computed(() => {
     });
 });
 
-useEcho<{room: Room}>(`room.${room.value.id}`, 'RoomChangedEvent', (data) => {
+useEchoPublic<{room: Room}>(`room.${room.value.id}`, 'RoomChangedEvent', (data) => {
     room.value = data.room;
 });
 

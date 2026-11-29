@@ -30,7 +30,7 @@ import { status as professionsStatus } from '@/routes/room/professions';
 import { online as membersOnline, pending as membersPending } from '@/routes/room/members';
 import { end as stopMembersTime } from '@/routes/room/members/time';
 import { start as timeStart, stop as timeStop } from '@/routes/room/time';
-import {useEcho, useEchoPresence} from "@laravel/echo-vue";
+import {useEchoPublic, useEchoPresence} from "@laravel/echo-vue";
 
 const checkedSound = useSound(bellSound, {
     volume: 0.01
@@ -373,12 +373,12 @@ async function endOtherMembersTime(exceptMemberIds:number[]) {
     }
 }
 
-useEcho<{room: Room}>(`room.${room.value.id}`, 'RoomChangedEvent', (data) => {
+useEchoPublic<{room: Room}>(`room.${room.value.id}`, 'RoomChangedEvent', (data) => {
     room.value = data.room;
 });
 
 if(page.props.auth.user !== null){
-    useEcho<{ room: Room, isMyRoom: boolean, userRole: MemberRole }>(`room.${room.value.id}.editor.${page.props.auth.user.id}`, 'EditorChangedEvent', (data) => {
+    useEchoPublic<{ room: Room, isMyRoom: boolean, userRole: MemberRole }>(`room.${room.value.id}.editor.${page.props.auth.user.id}`, 'EditorChangedEvent', (data) => {
         room.value = data.room;
         isMyRoom.value = data.isMyRoom;
         userRole.value = data.userRole;
