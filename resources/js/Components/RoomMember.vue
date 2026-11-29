@@ -256,7 +256,7 @@ watch(() => member.value.status, (status) => emit('statusChange', status));
                               :options="allowedTypes"
                               optionLabel="value"
                               optionValue="value"
-                              pt:button:class="!px-2 !text-xs"
+                              :pt="{ pcToggleButton: { root: 'text-xs', content: 'px-1' } }"
                               dataKey="value">
                     <template #option="slotProps">
                         <tippy :content="slotProps.option.tooltip">
@@ -349,7 +349,7 @@ watch(() => member.value.status, (status) => emit('statusChange', status));
                               :options="allowedTypes"
                               optionLabel="value"
                               optionValue="value"
-                              pt:button:class="!px-2 !text-xs"
+                              :pt="{ pcToggleButton: { root: 'text-xs', content: 'px-1' } }"
                               dataKey="value">
                     <template #option="slotProps">
                         <tippy :content="slotProps.option.tooltip">

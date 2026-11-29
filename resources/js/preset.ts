@@ -1,156 +1,124 @@
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 
-const theme = definePreset(Aura, {
+// Share the original CSS palette with tailwindcss-primeui's primary and surface utilities.
+function palette(name: 'primary' | 'surface') {
+    const shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+    if (name === 'surface') shades.unshift(0);
+    return Object.fromEntries(shades.map(shade => [shade, `rgb(var(--${name}-${shade}))`]));
+}
+
+const colors = {
+    surface: palette('surface'),
+    primary: {
+        color: 'rgb(var(--primary))',
+        contrastColor: 'rgb(var(--primary-inverse))',
+        hoverColor: 'rgb(var(--primary-hover))',
+        activeColor: 'rgb(var(--primary-active-color))',
+    },
+    highlight: {
+        background: 'rgb(var(--primary) / var(--primary-highlight-opacity))',
+        focusBackground: 'rgb(var(--primary) / var(--primary-highlight-hover-opacity))',
+        color: 'rgb(var(--primary-highlight-inverse))',
+        focusColor: 'rgb(var(--primary-highlight-inverse))',
+    },
+};
+
+const primaryDropdown = {
+    background: '{primary.color}',
+    hoverBackground: '{primary.hover.color}',
+    activeBackground: '{primary.active.color}',
+    color: '{primary.contrast.color}',
+    hoverColor: '{primary.contrast.color}',
+    activeColor: '{primary.contrast.color}',
+};
+
+function buttonColors(dark: boolean) {
+    const info = dark ? '{blue.400}' : '{blue.500}';
+    const hover = dark ? '{blue.300}' : '{blue.600}';
+    const contrast = dark ? '{surface.900}' : '{surface.0}';
+    const outlined = (color: string) => ({ color, borderColor: color });
+    return {
+        root: {
+            info: {
+                background: info, hoverBackground: hover, activeBackground: hover,
+                borderColor: info, hoverBorderColor: hover, activeBorderColor: hover,
+                color: contrast, hoverColor: contrast, activeColor: contrast,
+                focusRing: { color: info },
+            },
+        },
+        outlined: {
+            info: outlined(info),
+            success: outlined(dark ? '{green.400}' : '{green.500}'),
+            danger: outlined(dark ? '{red.400}' : '{red.500}'),
+            secondary: outlined(dark ? '{surface.300}' : '{surface.500}'),
+        },
+    };
+}
+
+export default definePreset(Aura, {
     semantic: {
-        primary: {
-            50: '#CDE6F8',
-            100: '#B2D9F4',
-            200: '#7CBEEC',
-            300: '#47A3E5',
-            400: '#1E87D1',
-            500: '#16649B',
-            600: '#135685',
-            700: '#10476E',
-            800: '#0C3958',
-            900: '#092A42',
-            950: '#082337',
-        },
-        danger: {
-            color: 'hsl(0 62.8% 30.6% / 1)',
-            contrastColor: '#ffffff',
-        },
+        primary: palette('primary'),
+        overlay: { modal: { padding: '1.5rem', borderRadius: '0.5rem' } },
         colorScheme: {
             light: {
-                primary: {
-                    color: '{primary.500}',
-                    hoverColor: '{primary.600}',
-                    contrastColor: '#ffffff',
-                },
-                surface: {
-                    0: '#ffffff',
-                    50: '{neutral.50}',
-                    100: '{neutral.100}',
-                    200: '{neutral.200}',
-                    300: '{neutral.300}',
-                    400: '{neutral.400}',
-                    500: '{neutral.500}',
-                    600: '{neutral.600}',
-                    700: '{neutral.700}',
-                    800: '{neutral.800}',
-                    900: '{neutral.900}',
-                    950: '{neutral.950}',
-                },
+                ...colors,
+                formField: { color: '{surface.800}', placeholderColor: '{surface.400}', shadow: 'none' },
             },
             dark: {
-                primary: {
-                    color: '{primary.500}',
-                    hoverColor: '{primary.600}',
-                    contrastColor: '#ffffff',
-                },
-                surface: {
-                    0: '#ffffff',
-                    50: '{neutral.50}',
-                    100: '{neutral.100}',
-                    200: '{neutral.200}',
-                    300: '{neutral.300}',
-                    400: '{neutral.400}',
-                    500: '{neutral.500}',
-                    600: '{neutral.600}',
-                    700: '{neutral.700}',
-                    800: '{neutral.800}',
-                    900: '{neutral.900}',
-                    950: '{neutral.950}',
-                },
+                ...colors,
+                formField: { color: 'rgb(255 255 255 / 80%)', background: '{surface.950}', shadow: 'none' },
             },
         },
     },
     components: {
         button: {
+            root: {
+                paddingX: '1rem',
+                sm: { paddingX: '0.75rem', paddingY: '0.375rem' },
+                lg: { fontSize: '1.25rem', paddingX: '1rem', paddingY: '0.75rem' },
+            },
+            colorScheme: { light: buttonColors(false), dark: buttonColors(true) },
+        },
+        tag: {
+            root: { fontSize: '0.75rem', padding: '0.25rem 0.4rem' },
             colorScheme: {
-                light: {
-                    root: {
-                        danger: {
-                            background: '{red.800}',
-                            hoverBackground: '{red.900}',
-                            activeBackground: '{red.900}',
-                            borderColor: '{red.800}',
-                            hoverBorderColor: '{red.900}',
-                            activeBorderColor: '{red.900}',
-                            color: '#ffffff',
-                            hoverColor: '#ffffff',
-                            activeColor: '#ffffff',
-                            focusRing: {
-                                color: '{red.700}',
-                                shadow: 'none',
-                            },
-                        },
-                    },
-                },
+                light: { info: { color: '{blue.700}', background: '{blue.100}' } },
                 dark: {
-                    root: {
-                        danger: {
-                            background: '{red.800}',
-                            hoverBackground: '{red.900}',
-                            activeBackground: '{red.900}',
-                            borderColor: '{red.800}',
-                            hoverBorderColor: '{red.900}',
-                            activeBorderColor: '{red.900}',
-                            color: '#ffffff',
-                            hoverColor: '#ffffff',
-                            activeColor: '#ffffff',
-                            focusRing: {
-                                color: '{red.700}',
-                                shadow: 'none',
-                            },
-                        },
-                    },
+                    info: { color: '{blue.300}', background: 'color-mix(in srgb, {blue.500} 20%, transparent)' },
+                    success: { background: 'color-mix(in srgb, {green.500} 20%, transparent)' },
                 },
             },
         },
-        paginator: {
+        autocomplete: {
+            dropdown: {
+                borderColor: '{primary.color}',
+                hoverBorderColor: '{primary.hover.color}',
+                activeBorderColor: '{primary.active.color}',
+            },
             colorScheme: {
-                light: {
-                    navButton: {
-                        color: 'black',
-                        selectedBackground: '{primary.500}',
-                        selectedColor: 'white',
-                    },
-                },
-                dark: {
-                    navButton: {
-                        color: 'white',
-                        selectedBackground: '{primary.500}',
-                        selectedColor: 'white',
-                    },
-                },
+                light: { dropdown: primaryDropdown },
+                dark: { dropdown: primaryDropdown },
             },
         },
-        badge: {
+        select: { dropdown: { width: '3rem' } },
+        avatar: {
+            root: { borderRadius: '0.5rem' },
             colorScheme: {
-                light: {
-                    danger: {
-                        background: '{red.800}',
-                        color: 'white',
-                    },
-                    success: {
-                        background: '{green.700}',
-                        color: 'white',
-                    },
-                },
-                dark: {
-                    danger: {
-                        background: '{red.800}',
-                        color: 'white',
-                    },
-                    success: {
-                        background: '{green.700}',
-                        color: 'white',
-                    },
-                },
+                light: { root: { background: '{surface.300}' } },
+                dark: { root: { background: '{surface.700}' } },
             },
+        },
+        divider: { colorScheme: { dark: { content: { background: '{surface.800}' } } } },
+        inputgroup: {
+            colorScheme: {
+                light: { addon: { background: 'transparent', color: '{surface.800}' } },
+                dark: { addon: { background: '{surface.900}', color: 'rgb(255 255 255 / 80%)' } },
+            },
+        },
+        tooltip: {
+            root: { padding: '0.25rem 0.5rem' },
+            colorScheme: { dark: { root: { background: '{surface.900}' } } },
         },
     },
 });
-
-export default theme;

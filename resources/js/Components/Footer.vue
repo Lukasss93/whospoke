@@ -37,11 +37,11 @@ const { system, store } = useColorMode();
                       optionLabel="value"
                       optionValue="value"
                       class="absolute top-0 right-0 m-2"
-                      pt:button:class="!px-3 border-y first:border-l first:border-tr-none first:border-br-none last:border-tl-none last:border-bl-none last:border-r border-red-500 !border-surface-0 dark:!border-surface-800"
+                      :pt="{ pcToggleButton: { root: 'border-y first:border-l last:border-r border-surface-0 dark:border-surface-800', content: 'px-2 py-0' } }"
                       dataKey="value">
             <template #option="slotProps">
                 <tippy :content="slotProps.option.tooltip" placement="bottom">
-                    <i :class="slotProps.option.icon"></i>
+                    <i :class="[slotProps.option.icon, '']"></i>
                 </tippy>
             </template>
         </SelectButton>

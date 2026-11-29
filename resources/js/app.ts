@@ -54,9 +54,14 @@ createInertiaApp({
                         darkModeSelector: '.dark',
                         cssLayer: {
                             name: 'primevue',
-                            order: 'theme, base, primevue'
+                            order: 'theme, base, primevue, components, utilities'
                         }
                     }
+                },
+                pt: {
+                    button: { root: 'leading-[normal]' },
+                    inputtext: { root: 'leading-none' },
+                    directives: { tooltip: { text: 'text-xs' } },
                 },
                 ripple: true
             })

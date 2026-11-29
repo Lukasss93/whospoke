@@ -55,7 +55,7 @@ async function localLogin() {
                 :class="{'text-xs py-1! px-2!': size === 'small', 'text-lg! py-1!': size === 'large'}"
                 :size="sizeForButton"
                 label="Local Login"
-                severity="warning"
+                severity="warn"
                 @click="localLogin"/>
     </div>
 </template>

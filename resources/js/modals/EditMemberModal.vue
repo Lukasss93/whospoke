@@ -97,8 +97,8 @@ async function editMember() {
         <div>
             {{ trans('app.member_user.title') }}
         </div>
-        <AutoComplete class="block w-full pt-1"
-                      pt:input:class="w-full"
+        <AutoComplete class="w-full pt-1"
+                      fluid
                       :model-value="member?.user"
                       @update:model-value="userUpdateAutoCompleteValue"
                       optionLabel="name"
@@ -135,8 +135,8 @@ async function editMember() {
         <div class="mt-4">
             {{ trans('app.member_profession.title') }}
         </div>
-        <AutoComplete class="block w-full pt-1"
-                      pt:input:class="w-full"
+        <AutoComplete class="w-full pt-1"
+                      fluid
                       :model-value="member?.profession"
                       @update:model-value="professionUpdateAutoCompleteValue"
                       optionLabel="name"

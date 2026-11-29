@@ -17,7 +17,7 @@ import ButtonLogout from "@/Components/ButtonLogout.vue";
 import ButtonLogin from "@/Components/ButtonLogin.vue";
 import EditMemberModal from "@/modals/EditMemberModal.vue";
 import Widget from "@/Components/Widget.vue";
-import Dropdown from 'primevue/dropdown';
+import Select from 'primevue/select';
 import {DateTime} from "luxon";
 import Button from 'primevue/button';
 import ToggleButton from 'primevue/togglebutton';
@@ -468,15 +468,13 @@ onUnmounted(() => {
                                     severity="secondary" outlined />
                             <ToggleButton :modelValue="room.show_professions"
                                           @update:modelValue="() => updateProfessionsStatus(!room.show_professions)"
-                                          class="text-xs"
-                                          :pt:box="({props}) => ({class: [{'!text-white before:!bg-blue-600 dark:before:!bg-blue-600': props.modelValue}]})"
-                                          pt:box:class="!p-1 text-balance"
+                                          class="group text-xs text-balance aria-pressed:text-white"
+                                          pt:content:class="p-0 group-aria-pressed:bg-blue-600"
                                           :onLabel="trans('app.room.professions.hide')"
                                           :offLabel="trans('app.room.professions.show')" />
                             <ToggleButton v-model="advancedMode"
-                                          class="text-xs"
-                                          :pt:box="({props}) => ({class: [{'!text-white before:!bg-blue-600 dark:before:!bg-blue-600': props.modelValue}]})"
-                                          pt:box:class="!p-1 text-balance"
+                                          class="group text-xs text-balance aria-pressed:text-white"
+                                          pt:content:class="p-0 group-aria-pressed:bg-blue-600"
                                           :onLabel="trans('app.show_advanced')"
                                           :offLabel="trans('app.show_advanced')" />
                         </div>
@@ -522,15 +520,15 @@ onUnmounted(() => {
                         </div>
                         <div class="h-full md:col-span-3 lg:col-auto">
                             <Widget :title="trans('app.widget.sort')">
-                                <Dropdown v-model="sortType"
-                                          :options="sortTypes"
-                                          optionLabel="label"
-                                          pt:input:class="!pl-2 !pr-0"
-                                          class="text-xs w-full text-left mt-1">
+                                <Select v-model="sortType"
+                                        :options="sortTypes"
+                                        optionLabel="label"
+                                        pt:label:class="pl-2 pr-0 text-xs leading-[normal]"
+                                        class="text-xs w-full text-left mt-1">
                                     <template #value="slotProps">
                                         {{ sortTypes.find(x=>x.value===slotProps.value.value)?.label }}
                                     </template>
-                                </Dropdown>
+                                </Select>
                             </Widget>
                         </div>
                     </div>
